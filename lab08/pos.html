@@ -1,0 +1,47 @@
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>🔍 Buscar Medicamento</h5>
+            <input type="text" id="scanner" class="form-control" placeholder="Escanee código o escriba nombre...">
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Medicamento</th>
+                            <th>Precio</th>
+                            <th>Stock Disponible</th>
+                            <th>Cantidad</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in productos %}
+                        <tr>
+                            <td><strong>{{ p.nombre }}</strong></td>
+                            <td>${{ p.precio }}</td>
+                            <td>
+                                {% if p.stock_total < 5 %}
+                                    <span class="badge bg-danger">¡Crítico: {{ p.stock_total }}!</span>
+                                {% else %}
+                                    <span class="badge bg-success">{{ p.stock_total }}</span>
+                                {% endif %}
+                            </td>
+                            <form method="POST" action="{% url 'vender' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="producto_id" value="{{ p.id }}">
+                                <td><input type="number" name="cantidad" value="1" class="form-control w-75"></td>
+                                <td><button type="submit" class="btn btn-success btn-sm">Vender</button></td>
+                            </form>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
